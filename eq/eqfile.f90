@@ -321,7 +321,7 @@
       DO NR = 1, NRPMAX
          CALL SPL1DF(FNPSIP(RHOT(NR)),DAT1,PSIP,UDVDRHO ,NRMAX,IERR)
          WRITE(nmetric,'(1X,F10.7,1P3E15.7)') RHOT(NR),DAT1, &
-              fnavir2(rhot(nr)),fnavgrr2(nr)
+              fnavir2(rhot(nr)),fnavgrr2(rhot(nr))
       ENDDO
       WRITE(nmetric,'(80X)')
       WRITE(nmetric,'(A,2X,A,3X,A,3X,A,5X,A,9X,A)') '#','rho_tor', &

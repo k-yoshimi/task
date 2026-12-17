@@ -52,7 +52,8 @@ CONTAINS
 !         call trgout
       elseif(modelg.eq.9) then
          call eq_prof ! initial calculation of eq
-         call eq_calc         ! recalculate eq
+         call eq_calc(ierr)   ! recalculate eq
+         if(ierr.ne.0) return
          call tr_bpsd_get(ierr)  ! 
 !         call trgout
       endif

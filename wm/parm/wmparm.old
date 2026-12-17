@@ -36,4 +36,4 @@
        NPHMAX  = 4
        MODELG = 4
        MODELM = 2
- &wm
+ &end
