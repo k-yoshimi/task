@@ -17,6 +17,7 @@ CONTAINS
     INTEGER,INTENT(OUT):: IERR
     INTEGER,SAVE:: init_adpost=0
     INTEGER,SAVE:: init_adas=0
+    CHARACTER(LEN=160),SAVE:: adpost_loaded=' ',adas_loaded=' '
     INTEGER:: NS,NSA,NZ,NEQ,NR,NV,ID_adpost,ID_adas,l1,l2
     REAL(rkind):: RHON,DRX
     TYPE(pl_prf_type),DIMENSION(:),ALLOCATABLE:: PLF
@@ -36,13 +37,16 @@ CONTAINS
     END DO
 
     IF(ID_adpost.EQ.1) THEN
-       IF(init_adpost.EQ.0) THEN
+       IF(init_adpost.EQ.0.OR. &
+          adpost_dir//adpost_filename.NE.adpost_loaded) THEN
+          init_adpost=0
           IF(nrank.eq.0) THEN
              l1=LEN_TRIM(adpost_dir)
              L2=LEN_TRIM(adpost_filename)
              CALL read_adpost(adpost_dir(1:l1)//adpost_filename(1:l2),IERR)
              IF(IERR.NE.0) WRITE(6,*) 'XX read_adpost: IERR=',IERR
           END IF
+          CALL mtx_broadcast1_integer(IERR)
           ! Skip broadcast/use of ADPOST tables when read failed (data missing)
           IF(IERR.NE.0) THEN
              WRITE(6,'(A)') 'XX tiprep: ADPOST data unavailable; aborting ti_prep'
@@ -51,10 +55,13 @@ CONTAINS
           CALL broadcast_adpost(ierr)
           IF(ierr.NE.0) WRITE(6,*) 'XX broadcast_adpost: IERR=',IERR
           init_adpost=1
+          adpost_loaded=adpost_dir//adpost_filename
        END IF
     END IF
     IF(ID_adas.EQ.1) THEN
-       IF(init_adas.EQ.0) THEN
+       IF(init_adas.EQ.0.OR. &
+          adas_adf11_dir//adas_adf11_filename.NE.adas_loaded) THEN
+          init_adas=0
           IF(nrank.EQ.0) THEN
              l1=LEN_TRIM(adas_adf11_dir)
              L2=LEN_TRIM(adas_adf11_filename)
@@ -62,6 +69,7 @@ CONTAINS
                   adas_adf11_dir(1:l1)//adas_adf11_filename(1:l2),IERR)
              IF(IERR.NE.0) WRITE(6,*) 'XX load_ADF11_bin: IERR=',IERR
           END IF
+          CALL mtx_broadcast1_integer(IERR)
           ! Skip broadcast/CALC when LOAD failed (ADF11-bin.data missing/unreadable)
           IF(IERR.NE.0) THEN
              WRITE(6,'(A)') 'XX tiprep: ADAS ADF11 data unavailable; aborting ti_prep'
@@ -70,6 +78,7 @@ CONTAINS
           CALL broadcast_ADF11_bin(IERR)
           IF(IERR.NE.0) WRITE(6,*) 'XX broadcast_ADF11_bin: IERR=',IERR
           init_adas=1
+          adas_loaded=adas_adf11_dir//adas_adf11_filename
 
           CALL CALC_ADF11(1,1,0.D0,0.D0,DRX,IERR)
           IF(IERR.NE.0) WRITE(6,*) &
@@ -226,12 +235,12 @@ CONTAINS
        END IF
        IF(MODEL_EQT.EQ.1) THEN
           SELECT CASE(ID_NS(NS))
-          CASE(-1,1,2,5,6,10,11)
+          CASE(-1,1,2,5,6,11,12)
              NEQ=NEQ+1
              NSA_NEQ(NEQ)=NSA
              NV_NEQ(NEQ)=2
-          CASE(12)
-             IF(NINT(PZ(NSA)).EQ.NZMIN_NS(NS)) THEN
+          CASE(10)
+             IF(NINT(PZA(NSA)).EQ.NZMIN_NS(NS)) THEN
                 NEQ=NEQ+1
                 NSA_NEQ(NEQ)=NSA
                 NV_NEQ(NEQ)=2
@@ -240,12 +249,12 @@ CONTAINS
        END IF
        IF(MODEL_EQU.EQ.1) THEN
           SELECT CASE(ID_NS(NS))
-          CASE(-1,1,2,5,6,10)
+          CASE(-1,1,2,5,6,12)
              NEQ=NEQ+1
              NSA_NEQ(NEQ)=NSA
              NV_NEQ(NEQ)=3
-          CASE(11,12)
-             IF(NINT(PZ(NSA)).EQ.NZMIN_NS(NS)) THEN
+          CASE(10,11)
+             IF(NINT(PZA(NSA)).EQ.NZMIN_NS(NS)) THEN
                 NEQ=NEQ+1
                 NSA_NEQ(NEQ)=NSA
                 NV_NEQ(NEQ)=3
