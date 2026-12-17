@@ -76,16 +76,16 @@ CONTAINS
     rtpp(1:nrmax,1) &
          = core_profiles_ids%profiles_1d(1)%electrons%temperature(1:nrmax)
     DO ns=2,nsmax
-       pa(ns)=core_profiles_ids%profiles_1d(1)%ion(ns)%element(1)%a
-       pz(ns)=core_profiles_ids%profiles_1d(1)%ion(ns)%element(1)%z_n
+       pa(ns)=core_profiles_ids%profiles_1d(1)%ion(ns-1)%element(1)%a
+       pz(ns)=core_profiles_ids%profiles_1d(1)%ion(ns-1)%element(1)%z_n
        rn(1:nrmax,ns) &
-            = core_profiles_ids%profiles_1d(1)%ion(ns)%density(1:nrmax)
+            = core_profiles_ids%profiles_1d(1)%ion(ns-1)%density(1:nrmax)
        ru(1:nrmax,ns) &
-          = core_profiles_ids%profiles_1d(1)%ion(ns)%velocity%toroidal(1:nrmax)
+          = core_profiles_ids%profiles_1d(1)%ion(ns-1)%velocity%toroidal(1:nrmax)
        rtpr(1:nrmax,ns) &
-            = core_profiles_ids%profiles_1d(1)%ion(ns)%temperature(1:nrmax)
-       rtpp(1:nrmax,1) &
-            = core_profiles_ids%profiles_1d(1)%ion(ns)%temperature(1:nrmax)
+            = core_profiles_ids%profiles_1d(1)%ion(ns-1)%temperature(1:nrmax)
+       rtpp(1:nrmax,ns) &
+            = core_profiles_ids%profiles_1d(1)%ion(ns-1)%temperature(1:nrmax)
        Zeff  = core_profiles_ids%profiles_1d(1)%zeff
     END DO
     RETURN

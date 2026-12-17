@@ -212,7 +212,7 @@ CONTAINS
 
     nfig_max=16
     nxmax=nstp_max
-    ALLOCATE(fy(nxmax,nobt_max))
+    ALLOCATE(fy(0:nxmax,nobt_max))
 
     DO nfig=1,nfig_max
 
@@ -222,90 +222,90 @@ CONTAINS
        SELECT CASE(nfig)
        CASE(1)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=zetab_ob(0:nxmax-1,nobt)*180.D0/Pi
+             fy(0:nxmax,nobt)=zetab_ob(0:nxmax,nobt)*180.D0/Pi
           END DO
           title='@zetab(s) [deg]@'
        CASE(2)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=thetab_ob(0:nxmax-1,nobt)*180.D0/Pi
+             fy(0:nxmax,nobt)=thetab_ob(0:nxmax,nobt)*180.D0/Pi
           END DO
           title='@thetab(s) [deg]@'
        CASE(3)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=psip_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=psip_ob(0:nxmax,nobt)
           END DO
           title='@psip(s) [Bm^2]@'
        CASE(4)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=rhopara_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=rhopara_ob(0:nxmax,nobt)
           END DO
           title='@rhopara(s) [m]@'
        CASE(5)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=pzeta_ob(0:nxmax-1,nobt)/AEE
+             fy(0:nxmax,nobt)=pzeta_ob(0:nxmax,nobt)/AEE
           END DO
           title='@pzeta(s) [eV]@'
        CASE(6)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=ptheta_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=ptheta_ob(0:nxmax,nobt)
           END DO
           title='@ptheta(s) [eV]@'
        CASE(7)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=babs_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=babs_ob(0:nxmax,nobt)
           END DO
           title='@babs(s) [T]@'
        CASE(8)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=phi_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=phi_ob(0:nxmax,nobt)
           END DO
           title='@phi(s) [V]@'
        CASE(9)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=vpara_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=vpara_ob(0:nxmax,nobt)
           END DO
           title='@vpara(s) [m/s]@'
        CASE(10)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=vperp_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=vperp_ob(0:nxmax,nobt)
           END DO
           title='@vperp(s) [m/s]@'
        CASE(11)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=psit_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=psit_ob(0:nxmax,nobt)
           END DO
           title='@psit(s) [Bm^2]@'
        CASE(12)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=zeta_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=zeta_ob(0:nxmax,nobt)
           END DO
           title='@zeta(s) [deg]@'
        CASE(13)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=rr_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=rr_ob(0:nxmax,nobt)
           END DO
           title='@rr(s) [m]@'
        CASE(14)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=zz_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=zz_ob(0:nxmax,nobt)
           END DO
           title='@zz(s) [m]@'
        CASE(15)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=rs_ob(0:nxmax-1,nobt)
+             fy(0:nxmax,nobt)=rs_ob(0:nxmax,nobt)
           END DO
           title='@rs(s) [m]@'
        CASE(16)
           DO nobt=1,nobt_max
-             fy(1:nxmax,nobt)=theta_ob(0:nxmax-1,nobt)*180.D0/Pi
+             fy(0:nxmax,nobt)=theta_ob(0:nxmax,nobt)*180.D0/Pi
           END DO
           title='@theta(s) [deg]@'
        END SELECT
        
-       fmin=fy(1,1)
-       fmax=fy(1,1)
+       fmin=fy(0,1)
+       fmax=fy(0,1)
        DO nobt=1,nobt_max
-          DO nstp=1,nstp_max_nobt(nobt)
+          DO nstp=0,nstp_max_nobt(nobt)
              fmin=MIN(fmin,fy(nstp,nobt))
              fmax=MAX(fmax,fy(nstp,nobt))
           END DO
@@ -334,7 +334,7 @@ CONTAINS
           CALL SETRGB(1.0-REAL(nobt)/REAL(nobt_max),0.0, &
                       REAL(nobt)/REAL(nobt_max))
           x=time_ob(0,nobt)
-          f=fy(1,nobt)
+          f=fy(0,nobt)
           CALL MARK2D(GUCLIP(x),GUCLIP(f))
           DO nstp=1,nstp_max_nobt(nobt)
              x=time_ob(nstp,nobt)

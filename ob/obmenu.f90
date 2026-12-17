@@ -42,11 +42,15 @@ CONTAINS
          CALL ob_view
       ELSEIF(kid.EQ.'R') THEN
          CALL ob_prep(ierr)
+         IF(ierr.NE.0) GOTO 1
          CALL ob_allocate
          CALL ob_calc(ierr)
          nstat=1
       ELSEIF(kid.EQ.'G') THEN
-         IF(nstat.EQ.0) CALL ob_prep(ierr)
+         IF(nstat.EQ.0) THEN
+            CALL ob_prep(ierr)
+            IF(ierr.NE.0) GOTO 1
+         END IF
          CALL ob_gout
       ELSEIF(kid.EQ.'S') THEN
 !         CALL ob_save

@@ -141,6 +141,12 @@ subroutine torbeam(equilibrium_ids,core_profiles_ids,ec_launchers_ids,waves_ids,
   ! Generate grid quantities
   ni = size(equilibrium_ids%time_slice(1)%profiles_2d(1)%grid%dim1)
   nj = size(equilibrium_ids%time_slice(1)%profiles_2d(1)%grid%dim2)
+  if (1+ni+nj+4*ni*nj > maxdiml .or. 4*npsi > maxlen .or. 2*npsi > 2*mmax) then
+     output_flag = -1
+     write(output_message,'(A,3I8)') &
+          'torbeam: input size exceeds TORBEAM arrays (ni,nj,npsi)=',ni,nj,npsi
+     return
+  endif
   allocate(Rarr(ni),Zarr(nj))
   allocate(br(ni,nj))
   allocate(bt(ni,nj))
@@ -458,7 +464,7 @@ subroutine torbeam(equilibrium_ids,core_profiles_ids,ec_launchers_ids,waves_ids,
   ! FOR OUTPUT PROFILES SUMMED UP OVER ALL BEAMS
   proftot = 0.
   do lfd = 1,npnt
-     proftot(1,lfd) = profout(1,1,lfd)
+     if (nbeam > 0) proftot(1,lfd) = profout(1,1,lfd)
      do ibeam = 1,nbeam
         proftot(2,lfd) = proftot(2,lfd)+profout(ibeam,2,lfd)
         proftot(3,lfd) = proftot(3,lfd)+profout(ibeam,3,lfd)
@@ -539,7 +545,7 @@ subroutine torbeam(equilibrium_ids,core_profiles_ids,ec_launchers_ids,waves_ids,
      allocate(waves_ids%coherent_wave(ibeam)%beam_tracing(1)%beam(1)%electrons%power(iend))
      allocate(waves_ids%coherent_wave(ibeam)%beam_tracing(1)%beam(1)%power_flow_norm%parallel(iend))
      allocate(waves_ids%coherent_wave(ibeam)%beam_tracing(1)%beam(1)%power_flow_norm%perpendicular(iend))
-     allocate(waves_ids%coherent_wave(ibeam)%beam_tracing%beam(1)%length(iend))
+     allocate(waves_ids%coherent_wave(ibeam)%beam_tracing(1)%beam(1)%length(iend))
      waves_ids%coherent_wave(ibeam)%beam_tracing(1)%beam(1)%power_initial                 = extrascal(ibeam,1)*1.e6
      waves_ids%coherent_wave(ibeam)%beam_tracing(1)%beam(1)%electrons%power               = extradata(ibeam,1,1:iend)*1.e6
      waves_ids%coherent_wave(ibeam)%beam_tracing(1)%beam(1)%power_flow_norm%parallel      = extradata(ibeam,2,1:iend)
@@ -566,7 +572,6 @@ subroutine torbeam(equilibrium_ids,core_profiles_ids,ec_launchers_ids,waves_ids,
   deallocate(npointsout)
   deallocate(extrascal)
   deallocate(extradata)
-  IF(ALLOCATED(output_message)) DEALLOCATE(output_message)
 
 end subroutine torbeam
 

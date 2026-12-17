@@ -278,6 +278,7 @@ CONTAINS
     CHARACTER(LEN=80) :: knameq_save=''
     INTEGER,SAVE:: nrmax_save=0,nthmax_save=0,nsumax_save=0
 
+    ierr=0
     IF(nrmax_ob.EQ.nrmax_save.AND. &
        nthmax_ob.EQ.nthmax_save.AND. &
        nsumax_ob.EQ.nsumax_save.AND. &
