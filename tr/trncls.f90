@@ -214,7 +214,7 @@
                   den_iz(NSN,INT(ABS(PZ(NS))))=PNSS(NS)*1.D20
                   grp_iz(NSN,INT(ABS(PZ(NS)))) &
      &                 =DERIV3P(PNSS(NS)*PTS(NS),RN(NR  ,NS)*RT(NR  ,NS), &
-     &                    RN(NR+1,NS)*RT(NR+1,NS),RG(NR),RM(NR),RM(NR-1))*1.D20
+     &                    RN(NR-1,NS)*RT(NR-1,NS),RG(NR),RM(NR),RM(NR-1))*1.D20
                   DO NA=1,3
                      fex_iz(NA,NSN,INT(ABS(PZ(NS))))=0.D0
                   ENDDO

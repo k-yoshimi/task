@@ -29,6 +29,7 @@ CONTAINS
       USE libbnd
       USE libitp
       USE trcoef_neoclassical, ONLY: TRCFDW_AKDW
+      USE, INTRINSIC :: IEEE_ARITHMETIC, ONLY: IEEE_IS_FINITE
       IMPLICIT NONE
       REAL(rkind),INTENT(IN) :: DT
       INTEGER,INTENT(OUT) :: IERR
@@ -105,6 +106,19 @@ CONTAINS
       IF(MDTC.NE.0) Z(1:NSMAX,1:NRMAX) = Z(1:NSMAX,1:NRMAX)/AZ(1:NSMAX,1:NRMAX)
 
 !     /* Convergence check */
+
+!     Non-finite values must not be accepted as converged
+      IF (.NOT. (ALL(IEEE_IS_FINITE(X(1:NEQRMAX*NRMAX))) .AND. &
+                 ALL(IEEE_IS_FINITE(Y(1:NFM,1:NRMAX))))) THEN
+         CALL tr_exec_error_t('XX ERROR IN TRLOOP : NON-FINITE SOLUTION AT T = ',T,9002,IERR)
+         RETURN
+      ENDIF
+      IF(MDTC.NE.0) THEN
+         IF (.NOT. ALL(IEEE_IS_FINITE(Z(1:NSMAX,1:NRMAX)))) THEN
+            CALL tr_exec_error_t('XX ERROR IN TRLOOP : NON-FINITE SOLUTION AT T = ',T,9002,IERR)
+            RETURN
+         ENDIF
+      ENDIF
 
       ICONV = 1
       conv_check: DO

@@ -85,13 +85,13 @@ CONTAINS
     INTEGER:: NS,NEQ,NW
 
     IF(model_tfixed.EQ.0) RETURN
-    IF(time.LE.time_tfixed(1)) return
+    IF(time.LT.time_tfixed(1)) return
     IF(model_tfixed.EQ.2) THEN
        IF((rm(nr).LT.rho_min_tfixed).OR. &
             (rm(nr).GT.rho_max_tfixed)) RETURN
     END IF
     CALL tr_prof_tfixed(rm(nr),time,rt_local)
-    NEQ=NEA(1,1) ! NEQ of electron density equation
+    NEQ=NEA(1,2) ! NEQ of electron temperature equation
     DO NW=1,NEQMAX
        A(NEQ,NW,NR) = 0.D0
        B(NEQ,NW,NR) = 0.D0
@@ -188,7 +188,7 @@ CONTAINS
 
     ! --- find time range ---
 
-    IF(time.LE.time_tfixed(1)) THEN
+    IF(time.LT.time_tfixed(1)) THEN
        RETURN
     ELSE IF (time.GE.time_tfixed(ntime_tfixed_max)) THEN
        id=ntime_tfixed_max

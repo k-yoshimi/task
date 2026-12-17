@@ -1433,7 +1433,7 @@ c
         jobvr = 'V'
         do j1=1,neq
          do j2=1,ieq
-           mata(j1,j2) = cmplx(ar(j1,j2),ai(j1,j2))
+           mata(j1,j2) = cmplx(ar(j1,j2),ai(j1,j2),KIND=rspec)
          enddo
         enddo
 c

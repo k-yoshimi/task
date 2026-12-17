@@ -1101,6 +1101,9 @@
          LQ = 0
       ENDIF
 
+      RTN=0.D0
+      RNN=0.D0
+
       WRITE(6,601) MDLST,T
   601 FORMAT(' ','# SAWTOOTH OSCILLATION -TYPE ',I1, ' AT ',F7.3,' SEC')
 
@@ -1128,8 +1131,10 @@
          DO NS=1,NSMAX
             SUML1 = SUM(RN(1:IZEROX,NS)                *DVRHO(1:IZEROX))
             SUML2 = SUM(RN(1:IZEROX,NS)*RT(1:IZEROX,NS)*DVRHO(1:IZEROX))
-            RTN = SUML2/SUML1
-            RT(1:IZEROX,NS) = RTN
+            IF(SUML1.GT.0.D0) THEN   ! no particles in mixing region: keep RT
+               RTN = SUML2/SUML1
+               RT(1:IZEROX,NS) = RTN
+            ENDIF
          ENDDO
       ENDIF
 
@@ -1153,7 +1158,7 @@
       WRITE(6,602) RM(IONE),RM(IZEROX),RTN,RNN
 602   FORMAT(' ',' R-ONE,R-ZERO,RTN,RNN = ',4F8.3)
 
-      DO NR=1,IZEROX+2
+      DO NR=1,IZEROX
          WRITE(6,'(A,I5,1P5E12.4)') 'NR,R,Q,B,Q,S=', &
                        NR,RM(NR),QP(NR),BP(NR),QONE(NR),SUML
       ENDDO

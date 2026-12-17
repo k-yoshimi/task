@@ -551,7 +551,7 @@ c---:----1----:----2----:----3----:----4----:----5----:----6----:----7-c
      &   letain,   cetain,   lprint,   neq,      nout,     gnein
      & , gnhin,    gnzin,    gtein,    gthin,    gtzin,    tauhin
      & , tauzin,   fnzin,    czin,     azin,     fnsin,    betaein
-     & , ftrapein, vef,      q,        shear,    ekyrhoin, wexb
+     & , ftrapein, vefin,    q,        shear,    ekyrhoin, wexb
      & , ndim,     omega,    gamma,    chieff,   vfluxout, nmodes
      & , nerr )
 c
@@ -940,8 +940,11 @@ c
       real 
      &   cetain,   gnein,   gnhin,   gnzin,  gtein,  gthin,     gtzin
      & , tauhin,   tauzin,  fnzin,   czin,   azin,   fnsin,     betaein
-     & , ftrapein, vef,     q,       shear,  h,      ekyrhoin,  wexb
+     & , ftrapein, vefin,   q,       shear,  h,      ekyrhoin,  wexb
      & , omega,    gamma,   chieff,  vfluxout 
+c
+c  vef = local copy of input vefin scaled by cetain(15)
+      real vef
 c
 c  Note:  Normally the transport matrix is  ieq-1 by ieq-1
 c    however, if there are 6 equations, compute only a 4 by 4 matrix
@@ -1038,7 +1041,7 @@ c
 c
       ieq = max ( 2, neq )
 c
-      vef = cetain(15) * vef
+      vef = cetain(15) * vefin
       imatrx = min ( ieq - 1, 4 )
       if ( letain(2) .gt. 0 ) imatrx = min ( imatrx, letain(2)-1 )
 c

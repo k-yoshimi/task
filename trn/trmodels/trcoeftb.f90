@@ -73,7 +73,7 @@ CONTAINS
     END IF
 
     ar1rhom(1:nrmax) = 0.5d0*(ar1rho(0:nrmax-1)+ar1rho(1:nrmax))
-    drhog(1:nrmax)   = rhog(1:nrmax) - rhog(0:nmrax-1)
+    drhog(1:nrmax)   = rhog(1:nrmax) - rhog(0:nrmax-1)
 
     DO neq = 1, neqmax
        IF(id_neq(neq)==0) CYCLE

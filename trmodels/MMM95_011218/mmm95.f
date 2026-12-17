@@ -519,6 +519,8 @@ c
         thzig(jz)  = 0.
         therb(jz)  = 0.
         thirb(jz)  = 0.
+        thdrb(jz)  = 0.
+        thzrb(jz)  = 0.
         thdkb(jz)  = 0.
         thekb(jz)  = 0.
         thzkb(jz)  = 0.
