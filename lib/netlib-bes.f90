@@ -1539,7 +1539,7 @@
            A,ALPHA,BLPHA,BK,BK1,BK2,C,D,DM,D1,D2,D3,ENU,EPS,ESTF,ESTM, &
            EX,FOUR,F0,F1,F2,HALF,ONE,P,P0,Q,Q0,R,RATIO,S,SQXMIN,T,TINYX, &
            TWO,TWONU,TWOX,T1,T2,WMINF,X,XINF,XMAX,XMIN,X2BY4,ZERO
-      DIMENSION BK(4),P(8),Q(7),R(5),S(4),T(6),ESTM(6),ESTF(7)
+      DIMENSION BK(NB),P(8),Q(7),R(5),S(4),T(6),ESTM(6),ESTF(7)
 !---------------------------------------------------------------------
 !  Mathematical constants
 !    A = LOG(2.D0) - Euler's constant

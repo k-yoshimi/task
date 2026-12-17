@@ -1030,7 +1030,7 @@ CONTAINS
     real(rkind),    intent(out)   :: XD
     integer(ikind), parameter :: NLENM=80
     integer(ikind) :: NR, NT, NDPOS1, NDPOS2, IST
-    character(len=NLENM) :: LINE
+    character(len=NLENM), SAVE :: LINE
     character(len=40)    :: NUMD
 
     OUT:DO 

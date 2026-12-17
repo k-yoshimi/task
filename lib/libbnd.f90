@@ -28,6 +28,7 @@ CONTAINS
 !          OUTPUT: X(N)    : SOLUTION VECTOR
 !                  IERR    : ERROR CODE : 0 : NORMAL END
 !                                         10000 : L IS EVEN
+!                                         20000 : N .LT. (L+1)/2 (L.GE.5)
 !                                         30000 : SINGULAR MATRIX
 !          NOTICE: ARRAY A AND X WILL BE DESTROYED.
 
@@ -42,6 +43,7 @@ CONTAINS
       INTEGER         :: I, J, K, LH, LHM, NM, LHMK, NPMK, LPMI, IPIVOT, IP, JJ
 
       IF( MOD(L,2) .EQ. 0 ) GO TO 9000
+      IF( N .LT. (L+1)/2 .AND. L .GT. 3 ) GO TO 9001
       LH  = (L+1)/2
       LHM = LH-1
       NM  = N -1
@@ -107,7 +109,7 @@ CONTAINS
          GO TO 9002
       END IF
       X( N ) = X( N ) / A( 1 , N )
-      JJ = 2
+      JJ = MIN(2,L)
       DO I = 1 , NM
          K = N-I
          TEMP = 0.D0
@@ -122,6 +124,8 @@ CONTAINS
       RETURN
 
  9000 IERR = 10000
+      RETURN
+ 9001 IERR = 20000
       RETURN
  9002 IERR = 30000+I
       RETURN
@@ -139,6 +143,7 @@ CONTAINS
 !          OUTPUT: X(N)    : SOLUTION VECTOR
 !                  IERR    : ERROR CODE : 0 : NORMAL END
 !                                         10000 : L IS EVEN
+!                                         20000 : N .LT. (L+1)/2 (L.GE.5)
 !                                         30000 : SINGULAR MATRIX
 !          NOTICE: ARRAY A AND X WILL BE DESTROYED.
 
@@ -154,6 +159,7 @@ CONTAINS
       INTEGER :: I, J, K, LH, LHM, NM, LHMK, NPMK, LPMI, IPIVOT, IP, JJ
 
       IF( MOD(L,2) .EQ. 0 ) GO TO 9000
+      IF( N .LT. (L+1)/2 .AND. L .GT. 3 ) GO TO 9001
       LH  = (L+1)/2
       LHM = LH-1
       NM  = N -1
@@ -220,7 +226,7 @@ CONTAINS
       ENDIF
 
       X( N ) = X( N ) / A( 1 , N )
-      JJ = 2
+      JJ = MIN(2,L)
       DO I = 1 , NM
          K = N-I
          TEMP = 0.D0
@@ -236,6 +242,8 @@ CONTAINS
 
  9000 IERR = 10000
       RETURN
+ 9001 IERR = 20000
+      RETURN
  9002 IERR = 30000+I
       RETURN
       END SUBROUTINE BANDCD
@@ -250,6 +258,7 @@ CONTAINS
 !          OUTPUT: X(N)    : SOLUTION VECTOR
 !                  IERR    : ERROR CODE : 0 : NORMAL END
 !                                         10000 : L IS EVEN
+!                                         20000 : N .LT. (L+1)/2 (L.GE.5)
 !                                         30000 : SINGULAR MATRIX
 !          NOTICE: ARRAY A AND X WILL BE DESTROYED.
 
@@ -264,6 +273,7 @@ CONTAINS
       INTEGER         :: I, J, K, LH, LHM, NM, LHMK, NPMK, LPMI, IPIVOT, IP, JJ
 
       IF( MOD(L,2) .EQ. 0 ) GO TO 9000
+      IF( N .LT. (L+1)/2 .AND. L .GT. 3 ) GO TO 9001
       LH  = (L+1)/2
       LHM = LH-1
       NM  = N -1
@@ -324,7 +334,7 @@ CONTAINS
          GO TO 9002
       END IF
       X( N ) = X( N ) / A( 1 , N )
-      JJ = 2
+      JJ = MIN(2,L)
       DO I = 1 , NM
          K = N-I
          TEMP = 0.D0
@@ -339,6 +349,8 @@ CONTAINS
       RETURN
 
  9000 IERR = 10000
+      RETURN
+ 9001 IERR = 20000
       RETURN
  9002 IERR = 30000+I
       RETURN
@@ -356,6 +368,7 @@ CONTAINS
 !          OUTPUT: X(N)    : SOLUTION VECTOR
 !                  IERR    : ERROR CODE : 0 : NORMAL END
 !                                         10000 : L IS EVEN
+!                                         20000 : N .LT. (L+1)/2 (L.GE.5)
 !                                         30000 : SINGULAR MATRIX
 !          NOTICE: ARRAY A AND X WILL BE DESTROYED.
 
@@ -371,6 +384,7 @@ CONTAINS
       INTEGER :: I, J, K, LH, LHM, NM, LHMK, NPMK, LPMI, IPIVOT, IP, JJ
 
       IF( MOD(L,2) .EQ. 0 ) GO TO 9000
+      IF( N .LT. (L+1)/2 .AND. L .GT. 3 ) GO TO 9001
       LH  = (L+1)/2
       LHM = LH-1
       NM  = N -1
@@ -432,7 +446,7 @@ CONTAINS
       ENDIF
 
       X( N ) = X( N ) / A( 1 , N )
-      JJ = 2
+      JJ = MIN(2,L)
       DO I = 1 , NM
          K = N-I
          TEMP = 0.D0
@@ -448,6 +462,8 @@ CONTAINS
 
  9000 IERR = 10000
       RETURN
+ 9001 IERR = 20000
+      RETURN
  9002 IERR = 30000+I
       RETURN
       END SUBROUTINE BANDCDU
@@ -462,6 +478,7 @@ CONTAINS
 !          OUTPUT: X(N)    : SOLUTION VECTOR
 !                  IERR    : ERROR CODE : 0 : NORMAL END
 !                                         10000 : L IS EVEN
+!                                         20000 : N .LT. (L+1)/2 (L.GE.5)
 !                                         30000 : SINGULAR MATRIX
 !          NOTICE: ARRAY A AND X WILL BE DESTROYED.
 
@@ -476,6 +493,7 @@ CONTAINS
       INTEGER         :: I, J, K, LH, LHM, NM, LHMK, NPMK, LPMI, IPIVOT, IP, JJ
 
       IF( MOD(L,2) .EQ. 0 ) GO TO 9000
+      IF( N .LT. (L+1)/2 .AND. L .GT. 3 ) GO TO 9001
       LH  = (L+1)/2
       LHM = LH-1
       NM  = N -1
@@ -541,7 +559,7 @@ CONTAINS
          GO TO 9002
       END IF
       X( N ) = X( N ) / A( 1 , N )
-      JJ = 2
+      JJ = MIN(2,L)
       DO I = 1 , NM
          K = N-I
          TEMP = 0.D0
@@ -556,6 +574,8 @@ CONTAINS
       RETURN
 
  9000 IERR = 10000
+      RETURN
+ 9001 IERR = 20000
       RETURN
  9002 IERR = 30000+I
       RETURN
@@ -573,6 +593,7 @@ CONTAINS
 !          OUTPUT: X(N)    : SOLUTION VECTOR
 !                  IERR    : ERROR CODE : 0 : NORMAL END
 !                                         10000 : L IS EVEN
+!                                         20000 : N .LT. (L+1)/2 (L.GE.5)
 !                                         30000 : SINGULAR MATRIX
 !          NOTICE: ARRAY A AND X WILL BE DESTROYED.
 
@@ -588,6 +609,7 @@ CONTAINS
       INTEGER :: I, J, K, LH, LHM, NM, LHMK, NPMK, LPMI, IPIVOT, IP, JJ
 
       IF( MOD(L,2) .EQ. 0 ) GO TO 9000
+      IF( N .LT. (L+1)/2 .AND. L .GT. 3 ) GO TO 9001
       LH  = (L+1)/2
       LHM = LH-1
       NM  = N -1
@@ -654,7 +676,7 @@ CONTAINS
       ENDIF
 
       X( N ) = X( N ) / A( 1 , N )
-      JJ = 2
+      JJ = MIN(2,L)
       DO I = 1 , NM
          K = N-I
          TEMP = 0.D0
@@ -669,6 +691,8 @@ CONTAINS
       RETURN
 
  9000 IERR = 10000
+      RETURN
+ 9001 IERR = 20000
       RETURN
  9002 IERR = 30000+I
       RETURN

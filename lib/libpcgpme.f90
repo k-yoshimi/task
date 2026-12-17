@@ -190,6 +190,7 @@ CONTAINS
          END DO
       END DO
       IER=3000
+      K=ITR
   110 CONTINUE
       DO I=1,N
          XOUT(I)=X(I)
@@ -352,6 +353,7 @@ CONTAINS
       DO I=1,N
          W(I)=P(I)-AL(I,1)*P(LL(I,1))
       END DO
+      IF (NL.EQ.1) GO TO 90
 !*    J=2
       DO I=1,N
          Q(I)=W(I)-AL(I,2)*W(LL(I,2))

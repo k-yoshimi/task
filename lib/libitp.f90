@@ -359,7 +359,7 @@ CONTAINS
       real(dp), intent(out) :: F0
       integer :: I, I1, J, K, KPM, L, M1, M2, NP1MM
       real(dp) :: X1, XMIN, XMAX
-      real(dp), dimension(10) :: X, Y
+      real(dp), dimension(11) :: X, Y
       real(dp), dimension(10,10) :: VAL
 
       X1 = XI(1)
