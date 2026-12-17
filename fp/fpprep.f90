@@ -77,6 +77,10 @@
 !         write(LINE,'(A,I5)') 'nsumax=',64
 !         call eq_parm(2,line,ierr)
          CALL eqcalq(IERR)
+         IF(IERR.NE.0) THEN
+            IF(nrank.EQ.0) write(6,*) 'XX FPMESH:EQCALQ:IERR=',IERR
+            RETURN
+         ENDIF
          CALL eqgetb(BB,RR,RIP,RA,RKAP,RDLT,RB)
       ENDIF
       RKAP=1.D0
@@ -1523,6 +1527,12 @@
       CALL mtx_reset_communicator
 
       CALL fp_set_nsa_nsb
+      DO NSA=1,NSAMAX
+         IF(NSB_NSA(NSA).EQ.0) THEN
+            ierr=1
+            RETURN
+         END IF
+      END DO
 
 !     ----- create meches -----
 !      WRITE(6,*) "START MESH"

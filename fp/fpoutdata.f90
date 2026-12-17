@@ -411,22 +411,22 @@
       DO NSA=NSASTART, NSAEND
          CALL mtx_set_communicator(comm_np)
          NS=NS_NSA(NSA)
-         SUML=0.D0
          send(:)=0.D0
          recv(:)=0.D0
-         DO NP=NPSTART, NPEND
-            DO NTH=1, NTHMAX
-               SUML=SUML+SPPB(NTH,NP,NRSTART,NSA)*VOLP(NTH,NP,NS)*&
-                    0.5D0*PM(NP,NS)**2
+         DO NR=NRSTART, NREND
+            SUML=0.D0
+            DO NP=NPSTART, NPEND
+               DO NTH=1, NTHMAX
+                  SUML=SUML+SPPB(NTH,NP,NR,NSA)*VOLP(NTH,NP,NS)*&
+                       0.5D0*PM(NP,NS)**2
+               END DO
             END DO
+            CALL p_theta_integration(SUML)
+            send(NR)=SUML
          END DO
-         CALL p_theta_integration(SUML)
 
          CALL mtx_set_communicator(comm_nr)
          ndata=NREND-NRSTART+1
-         DO NR=NRSTART, NREND
-            send(NR)=SUML
-         END DO
          CALL mtx_allgather_real8(send,ndata,recv)
 
          SUMV=0.D0

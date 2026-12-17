@@ -49,6 +49,8 @@ CONTAINS
           END DO
        END IF
     END IF
+    DO NSA=1,NSAMAX
+    DO NR=1,NRMAX
     DO NTH=1,NTHMAX
       DO NP=1,NPMAX
         PST(NR,NSA)=PST(NR,NSA)&
@@ -61,6 +63,8 @@ CONTAINS
                     +PPL(NTH,NP,NR,NSA)&
                     )*VOLP(NTH,NP,NSA)
       END DO
+    END DO
+    END DO
     END DO
     DO NSA=1,NSAMAX
       GAMMAPR(1,NSA)=0.D0
