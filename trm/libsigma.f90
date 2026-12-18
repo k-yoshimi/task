@@ -16,7 +16,8 @@ MODULE libsigma
 
   ! for Dbulk T beam
   REAL(rkind),DIMENSION(10):: sigmaBdta, sigmaBdtal 
-  REAL(rkind),DIMENSION(10):: dsigmaBdtal, usigmaBdtal
+  REAL(rkind),DIMENSION(10):: dsigmaBdtal
+  REAL(rkind),DIMENSION(4,10):: usigmaBdtal
   
 
   REAL(rkind):: sigmaBDT 
@@ -168,11 +169,15 @@ CONTAINS
    REAL(rkind):: sum, h, Intf
    INTEGER :: i, n, k, ierr
    ! REAL(rkind),DIMENSION(10):: sigmaBdtal, dsigmaBdtal, usigmaBdtal, tempal
-   REAL(rkind),DIMENSION(10):: dsigmaBdtal, usigmaBdtal, tempal
+   REAL(rkind),DIMENSION(10):: dsigmaBdtal
 
    ! 定数の定義
    ETNBI = 1000 !!!!!!!!!!!!!!!!!!!!!!!!!BENG !Beam energy in keV, 後ほどBENGに置き換える。BENGをtrcommで定義するようにする。!!!!!!!!!!!!!!!!!!!!!!!!
    v0 = sqrt((2*ETNBI*1000*AEE)/AMT) ! ETNBIから導出
+
+   DO n = 1, 10
+      tempal(n) = LOG10(tempa(n))
+   END DO
 
    ! vcTの計算
    DO n = 1, 10
@@ -198,6 +203,10 @@ CONTAINS
 
    ! SigmaBDT*distribution functionのSpline補間
    CALL SPL1D(tempal, sigmaBdtal, dsigmaBdtal, usigmaBdtal, 10, 0, ierr)
+   IF(ierr.NE.0) THEN
+      WRITE(6,'(A,I4)') 'XX spl1d sigmaBdtal: ierr=',ierr
+      STOP
+   END IF
    contains
    ! sigBdt関数
    FUNCTION sigBdt(v)

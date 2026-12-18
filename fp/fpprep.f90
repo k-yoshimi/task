@@ -77,6 +77,10 @@
 !         write(LINE,'(A,I5)') 'nsumax=',64
 !         call eq_parm(2,line,ierr)
          CALL eqcalq(IERR)
+         IF(IERR.NE.0) THEN
+            IF(nrank.EQ.0) write(6,*) 'XX FPMESH:EQCALQ:IERR=',IERR
+            RETURN
+         ENDIF
          CALL eqgetb(BB,RR,RIP,RA,RKAP,RDLT,RB)
       ENDIF
       RKAP=1.D0

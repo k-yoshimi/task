@@ -612,7 +612,7 @@ C
          NPHMAX=IPARA(23)
          MODEFA=IPARA(24)
          MODEL_PROF=IPARA(25)
-         MODEL_NROF=IPARA(26)
+         MODEL_NPROF=IPARA(26)
 C     
          BB    =DPARA(1) 
          RR    =DPARA(2) 

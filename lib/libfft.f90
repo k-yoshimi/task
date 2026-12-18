@@ -114,6 +114,8 @@ CONTAINS
             N_SAVE=N
          ENDIF
          CALL FFT2L(CA,CB,RFFT,LFFT,N,IND,KEY)
+      ELSE
+         CB(1)=CA(1)
       ENDIF
 
       RETURN
@@ -128,8 +130,8 @@ CONTAINS
       INTEGER,INTENT(IN):: N,KEY
       COMPLEX(dp),INTENT(IN),DIMENSION(N):: CA
       COMPLEX(dp),INTENT(OUT),DIMENSION(N):: CB
-      REAL(dp),DIMENSION(:),POINTER:: RFFT
-      INTEGER,DIMENSION(:),POINTER:: LFFT
+      REAL(dp),DIMENSION(:),POINTER,SAVE:: RFFT
+      INTEGER,DIMENSION(:),POINTER,SAVE:: LFFT
       INTEGER,SAVE:: NS
       INTEGER:: IND
       DATA NS/0/
@@ -151,6 +153,8 @@ CONTAINS
             NS=N
          ENDIF
          CALL FFT2L(CA,CB,RFFT,LFFT,N,IND,KEY)
+      ELSE
+         CB(1)=CA(1)
       ENDIF
 
       RETURN

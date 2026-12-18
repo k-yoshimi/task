@@ -106,19 +106,19 @@ CONTAINS
     DO nbeam=1,nbeam_max
        BNAME_L(nbeam)=ec_launchers_ids%beam(nbeam)%name(1)
        BIDNAME_L(nbeam)=ec_launchers_ids%beam(nbeam)%identifier(1)
-       DO nt_rf=1,ntmax_rf
+       DO nt_rf=1,SIZE(ec_launchers_ids%beam(nbeam)%frequency%data)
           RFIN_L(nt_rf,nbeam)= ec_launchers_ids%beam(nbeam)% &
                frequency%data(nt_rf)
           RFIN_T(nt_rf,nbeam)= ec_launchers_ids%beam(nbeam)% &
                frequency%time(nt_rf)
        END DO
-       DO nt_pw=1,ntmax_pw
+       DO nt_pw=1,SIZE(ec_launchers_ids%beam(nbeam)%power_launched%data)
           PECIN_L(nt_pw,nbeam)= ec_launchers_ids%beam(nbeam)% &
                power_launched%data(nt_pw)
           PECIN_L(nt_pw,nbeam)= ec_launchers_ids%beam(nbeam)% &
                power_launched%time(nt_pw)
        END DO
-       DO nt_ec=1,ntmax_ec
+       DO nt_ec=1,SIZE(ec_launchers_ids%beam(nbeam)%time)
           TIME_L(nt_ec,nbeam)=ec_launchers_ids%beam(nbeam)%time(nt_ec)
           RPIN_L(nt_ec,nbeam)= ec_launchers_ids%beam(nbeam)% &
                launching_position%r(nt_ec)

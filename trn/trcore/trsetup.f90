@@ -732,7 +732,7 @@ CONTAINS
 ! --------------------------------------------------------------------
 !   Initialization for successive interactive calculation
 ! --------------------------------------------------------------------
-    USE trcomm,ONLY: nrmax,nsamax,ngtmax, &
+    USE trcomm,ONLY: nrmax,nsamax,neqmax,ngtmax, &
          gvt,gvtu,gvts,gvrt,gvrts,        &
          nrd1,nrd2,nrd3,nrd4,wrot,vtor,vpol,vpar,vprp,           &
          grdpf,fluxtb,jbs_nc,jex_nc,jcd_nb,jcd_ec,jcd_ic,jcd_lh, &
@@ -756,18 +756,18 @@ CONTAINS
     jcd_ic(0:nrmax) = 0.d0
     jcd_lh(0:nrmax) = 0.d0
 
-    poh(1:2,0:nrmax)  = 0.d0
-    pnb(1:2,0:nrmax)  = 0.d0
-    pec(1:2,0:nrmax)  = 0.d0
-    pic(1:2,0:nrmax)  = 0.d0
-    plh(1:2,0:nrmax)  = 0.d0
-    pibw(1:2,0:nrmax) = 0.d0
-    pnf(1:2,0:nrmax)  = 0.d0
-    prl(1:2,0:nrmax)  = 0.d0
-    pwl(1:2,0:nrmax)  = 0.d0
-    snb(1:2,0:nrmax)  = 0.d0
-    spl(1:2,0:nrmax)  = 0.d0
-    swl(1:2,0:nrmax)  = 0.d0
+    poh(1:nsamax,0:nrmax)  = 0.d0
+    pnb(1:nsamax,0:nrmax)  = 0.d0
+    pec(1:nsamax,0:nrmax)  = 0.d0
+    pic(1:nsamax,0:nrmax)  = 0.d0
+    plh(1:nsamax,0:nrmax)  = 0.d0
+    pibw(1:nsamax,0:nrmax) = 0.d0
+    pnf(1:nsamax,0:nrmax)  = 0.d0
+    prl(1:nsamax,0:nrmax)  = 0.d0
+    pwl(1:nsamax,0:nrmax)  = 0.d0
+    snb(1:nsamax,0:nrmax)  = 0.d0
+    spl(1:nsamax,0:nrmax)  = 0.d0
+    swl(1:nsamax,0:nrmax)  = 0.d0
 
     grdpf(1:neqmax,1:nrmax)  = 0.d0
     fluxtb(1:neqmax,1:nrmax) = 0.d0

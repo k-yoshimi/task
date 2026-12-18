@@ -78,7 +78,7 @@ CONTAINS
                 cform(nx,ny) = 1.d0 / amn2 * ExP( - amn2 * afsp2 )
              ENDIF
 
-             IF( ny .GE. 2 .AND. ny .LE. nymaxh ) THEN
+             IF( ny .GE. 2 .AND. nymax-ny+2 .NE. ny ) THEN
                 cform(nx,nymax-ny+2) = cform(nx,ny)
              ENDIF
           END DO

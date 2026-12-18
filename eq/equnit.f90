@@ -45,15 +45,18 @@
 !=======================================================================
 !            calculate equilibrium
 !-----------------------------------------------------------------------
-      subroutine eq_calc
+      subroutine eq_calc(ierr_out)
 
       implicit none
+      integer, intent(out), optional :: ierr_out
       integer ierr
 !-----------------------------------------------------------------------
       call eq_bpsd_get(ierr)
-      call eqcalc(ierr)
-      call eqcalq(ierr)
-      call eq_bpsd_put(ierr)
+      if(ierr.eq.0) call eqcalc(ierr)
+      if(ierr.eq.0) call eqcalq(ierr)
+      if(ierr.eq.0) call eq_bpsd_put(ierr)
+      if(ierr.ne.0) write(6,'(A,I5)') 'XX eq_calc: ierr=',ierr
+      if(present(ierr_out)) ierr_out=ierr
       return
       end subroutine eq_calc
 !=======================================================================

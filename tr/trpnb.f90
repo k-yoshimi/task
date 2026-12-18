@@ -82,17 +82,17 @@
       IF(NRNBMAX.NE.NRNBMAX_save) THEN
          IF(ALLOCATED(GPNB)) DEALLOCATE(GPNB)
          ALLOCATE(GPNB(4*NRMAX,NRNBMAX))
-         sum=0.D0
-         DO NRNB=1,NRNBMAX
-            x=2.D0*(DBLE(NRNB)/DBLE(NRNBMAX+1)-0.5D0)  ! -1.0..1.0
-            AR(NRNB)=EXP(-3.D0*x**2)
-            sum=sum+AR(NRNB)
-         END DO
-         DO NRNB=1,NRNBMAX
-            AR(NRNB)=AR(NRNB)/sum
-         END DO
          NRNBMAX_save=NRNBMAX
       END IF
+      sum=0.D0
+      DO NRNB=1,NRNBMAX
+         x=2.D0*(DBLE(NRNB)/DBLE(NRNBMAX+1)-0.5D0)  ! -1.0..1.0
+         AR(NRNB)=EXP(-3.D0*x**2)
+         sum=sum+AR(NRNB)
+      END DO
+      DO NRNB=1,NRNBMAX
+         AR(NRNB)=AR(NRNB)/sum
+      END DO
       SNB(1:NRMAX) = 0.D0
       GPNB(1:4*NRMAX,1:NRNBMAX) = 0.0
 
@@ -197,7 +197,11 @@
 
       P1SUM = 0.D0
       RG1=(RG(IM  )*RA)**2-VY**2
-      RG2=(RG(IM-1)*RA)**2-VY**2
+      IF(IM > 1) THEN
+         RG2=(RG(IM-1)*RA)**2-VY**2
+      ELSE
+         RG2=0.D0 ! inner edge of the first cell is the magnetic axis
+      ENDIF
       IF(RG2 < 0.D0) RG2=0.D0 ! Turn-around point
       IF(I > 0) THEN
          RADIUS1 = RR+SQRT(RG1) ! First LFS

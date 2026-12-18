@@ -41,11 +41,13 @@
          ENDDO
       ELSE
          IF(MDLEQN.EQ.0) THEN ! fixed density
-            ZEFF(NR) =0.D0
-            DO NS=2,NSMAX
-               ZEFF(NR)=ZEFF(NR) + PZ(NS)**2*RN(NR,NS)
-            END DO
-            ZEFF(NR)=ZEFF(NR)/RN(NR,1)
+            DO NR=1,NRMAX
+               ZEFF(NR) =0.D0
+               DO NS=2,NSMAX
+                  ZEFF(NR)=ZEFF(NR) + PZ(NS)**2*RN(NR,NS)
+               END DO
+               ZEFF(NR)=ZEFF(NR)/RN(NR,1)
+            ENDDO
          ENDIF
       ENDIF
 

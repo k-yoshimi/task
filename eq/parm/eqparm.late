@@ -11,4 +11,4 @@
    rgmin=0.04 rgmax=0.4
    zgmin=-0.27 zgmax=0.27
    KNAMEQ='eqdata.late'
- &eq   
+ &end

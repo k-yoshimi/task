@@ -123,7 +123,7 @@ CONTAINS
           CM(1,3,-1, 0)=-R3x
           CM(1,1, 0,+1)=-     R2yy
           CM(1,1, 0, 0)=+2.D0*R2yy+kz**2-P-Q*CD(1,1,nx,ny)
-          CM(1,1, 0,+1)=-     R2yy
+          CM(1,1, 0,-1)=-     R2yy
           CM(1,2, 0, 0)=                  -Q*CD(1,2,nx,ny)
           CM(1,3, 0, 0)=                  -Q*CD(1,3,nx,ny)
         

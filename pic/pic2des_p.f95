@@ -465,7 +465,7 @@
                cform(i,j) = 1.d0 / amn2 * exp( - amn2 * afsp2 ) 
             endif
 
-            if( j .ge. 2 .and. j .le. nyh ) then
+            if( j .ge. 2 .and. ny-j+2 .ne. j ) then
                cform(i,ny-j+2) = cform(i,j)
             endif
          end do

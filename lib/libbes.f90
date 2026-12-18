@@ -246,6 +246,7 @@ CONTAINS
     XX=ABS(X)
          
     IF(XX.GT.1.D3) THEN
+       IERR=0
        DO I=0,N
           A=1.D0-(I**2-0.25D0)*(I**2-0.25D0*9.D0)/(8.D0*XX**2)
           B=(I**2-0.25D0)/(2.D0*XX)
@@ -292,6 +293,7 @@ CONTAINS
     XX=ABS(X)
 
     IF(XX.GT.1.D3) THEN
+       IERR=0
        DO I=0,N
           A=1.D0-(I**2-0.25D0)*(I**2-0.25D0*9.D0)/(8.D0*XX**2)
           B=(I**2-0.25D0)/(2.D0*XX)
@@ -339,6 +341,7 @@ CONTAINS
     XX=ABS(X)
     
     IF(XX.GT.1.D3) THEN
+       IERR=0
        DO I=0,N
           V(I)=(1.D0-(I**2-0.25D0)/(2.D0*XX) &
                     +(I**2-0.25D0)*(I**2-0.25D0*9.D0)/(8.D0*XX**2)) &
@@ -384,6 +387,7 @@ CONTAINS
     XX=ABS(X)
          
     IF(XX.GT.1.D3) THEN
+       IERR=0
        DO I=0,N
           V(I)=(1.D0+(I**2-0.25D0)/(2.D0*XX) &
                     +(I**2-0.25D0)*(I**2-0.25D0*9.D0)/(8.D0*XX**2)) &
@@ -430,6 +434,7 @@ CONTAINS
     XX=ABS(X)
          
     IF(XX.GT.1.D3) THEN
+       IERR=0
        DO I=0,N
           V(I)=(1.D0-(I**2-0.25D0)/(2.D0*XX) &
                     +(I**2-0.25D0)*(I**2-0.25D0*9.D0)/(8.D0*XX**2)) &
@@ -476,6 +481,7 @@ CONTAINS
     XX=ABS(X)
          
     IF(XX.GT.1.D3) THEN
+       IERR=0
        DO I=0,N
           V(I)=(1.D0+(I**2-0.25D0)/(2.D0*XX) &
                     +(I**2-0.25D0)*(I**2-0.25D0*9.D0)/(8.D0*XX**2)) &

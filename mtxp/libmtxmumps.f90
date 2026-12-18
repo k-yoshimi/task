@@ -625,6 +625,17 @@
       idc%JOB=6
       CALL zmumps(idc)
 
+      IF(idc%INFOG(1).LT.0) THEN
+         IF(nrank.EQ.0) THEN
+            WRITE(6,'(A,I6)') 'XX ZMUMPS in mtxc_solve: INFOG(1)=', &
+                 idc%INFOG(1)
+            WRITE(6,'(A,I6)') 'XX ZMUMPS in mtxc_solve: INFOG(2)=', &
+                 idc%INFOG(2)
+         END IF
+         its=-1
+         RETURN
+      END IF
+
       CALL mtx_broadcast_complex8(idc%RHS,imax)
       its=0
       RETURN

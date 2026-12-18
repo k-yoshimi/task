@@ -25,6 +25,7 @@ CONTAINS
        AJLH(NSA,NR)=0.D0
        PIC(NSA,NR)=0.D0
        AJIC(NSA,NR)=0.D0
+       AJBS(NSA,NR)=0.D0
        PNF(NSA,NR)=0.D0
        SNF(NSA,NR)=0.D0
        SPEL(NSA,NR)=0.D0

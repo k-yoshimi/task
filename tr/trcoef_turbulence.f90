@@ -953,9 +953,9 @@
             ADDW(NR,1)=ADDWHL         ! electron partilcle diffusivity (adhoc)
             DO NS=2,NSMAX
                IF(PA(NS).LE.3.D0.AND.PZ(NS).EQ.1.D0) THEN  
-                  ADDW(NR,2:NSMAX)=ADDWHL   ! hydrogen ion particle diffusivity
+                  ADDW(NR,NS)=ADDWHL   ! hydrogen ion particle diffusivity
                ELSE
-                  ADDW(NR,2:NSMAX)=ADDWZL   ! impurity ion particle diffusivity
+                  ADDW(NR,NS)=ADDWZL   ! impurity ion particle diffusivity
                END IF
             END DO
             
@@ -987,9 +987,9 @@
             ADDW(NR,1)=DIFH           ! electron partilcle diffusivity (adhoc)
             DO NS=2,NSMAX
                IF(PA(NS).LE.3.D0.AND.PZ(NS).EQ.1.D0) THEN  
-                  ADDW(NR,2:NSMAX)=DIFH   ! hydrogen ion particle diffusivity
+                  ADDW(NR,NS)=DIFH   ! hydrogen ion particle diffusivity
                ELSE
-                  ADDW(NR,2:NSMAX)=DIFZ   ! impurity ion particle diffusivity
+                  ADDW(NR,NS)=DIFZ   ! impurity ion particle diffusivity
                END IF
             END DO
             

@@ -84,6 +84,10 @@ CONTAINS
        CALL TASK_KLIN(LINE,KID,MODE,wm_parm)
        IF(MODE.EQ.0) &
             READ(LINE,*,ERR=2,END=2) FRMIN,FRMAX,NGFMAX,FI0
+       IF(MODE.EQ.0.AND.NGFMAX.LT.2) THEN
+          WRITE(6,'(A)') 'XX NGFMAX must be greater than 1'
+          GOTO 2
+       ENDIF
     ENDIF
     CALL mtx_broadcast1_integer(MODE)
     IF(MODE.EQ.1) THEN
@@ -237,6 +241,10 @@ CONTAINS
        IF(MODE.EQ.0) &
             READ(LINE,*,ERR=2,END=2) &
             FRMIN,FRMAX,NGXMAX,FIMIN,FIMAX,NGYMAX
+       IF(MODE.EQ.0.AND.(NGXMAX.LT.2.OR.NGYMAX.LT.2)) THEN
+          WRITE(6,'(A)') 'XX NGXMAX and NGYMAX must be greater than 1'
+          GOTO 2
+       ENDIF
     ENDIF
     CALL mtx_broadcast1_integer(MODE)
     IF(MODE.EQ.1) THEN
@@ -667,6 +675,10 @@ CONTAINS
        CALL TASK_KLIN(LINE,KID,MODE1,wm_parm)
        IF(MODE1.EQ.0) &
             READ(LINE,*,ERR=12,END=12) SCMIN,SCMAX,NSCMAX,FRINI,FIINI
+       IF(MODE1.EQ.0.AND.NSCMAX.LT.2) THEN
+          WRITE(6,'(A)') 'XX NSCMAX must be greater than 1'
+          GOTO 12
+       ENDIF
     ENDIF
     CALL mtx_broadcast1_integer(MODE1)
     IF(MODE1.EQ.1) THEN

@@ -592,7 +592,9 @@ CONTAINS
     ENDIF
     IF(YT.GE.0.D0.AND.RC*YT.LT.40.D0) THEN
        ARG=(RC*YT)**RM
-       IF(ARG.LE.100.D0) THEN
+       IF(ARG.LT.1.D-3) THEN
+          EFF3=ARG*(1.D0-0.5D0*ARG*(1.D0-ARG/3.D0*(1.D0-0.25D0*ARG)))
+       ELSE IF(ARG.LE.100.D0) THEN
           EFF3=1.D0-MIN(EXP(-ARG),1.D0)
        ELSE
           EFF3=1.D0

@@ -245,6 +245,10 @@
          END DO
       ELSE
          DEALLOCATE(A)
+         irc=0
+         irmax=0
+         icmin=0
+         icmax=0
       END IF
       DO i=1,imax
          b(i)=0.D0
@@ -471,6 +475,10 @@
          END DO
       ELSE
          DEALLOCATE(Ac)
+         irc=0
+         irmax=0
+         icmin=0
+         icmax=0
       END IF
       DO i=1,imax
          bc(i)=0.D0

@@ -31,6 +31,11 @@ CONTAINS
        T=T+DT               ! total time 
 
        CALL ti_step(ierr)   ! one time-step caculcation
+       IF(IERR.NE.0) THEN
+          NT=NT-1           ! keep the last accepted time point
+          T=T-DT
+          EXIT
+       END IF
 
        residual_loop_max=MAX(residual_loop_max,residual_loop)
        icount_loop_max=MAX(icount_loop_max,icount_loop)
@@ -92,7 +97,11 @@ CONTAINS
 
 !   *** solve transport equation using previous iteration variables ***       
 
-       CALL ti_solve           ! calculate sol_new from sol_prev
+       CALL ti_solve(IERR)     ! calculate sol_new from sol_prev
+       IF(IERR.NE.0) THEN
+          icount_loop=ICOUNT
+          RETURN
+       END IF
 
 !   *** convergence check ***       
 
@@ -146,7 +155,7 @@ CONTAINS
 
   END SUBROUTINE ti_step
 
-  SUBROUTINE ti_solve
+  SUBROUTINE ti_solve(IERR)
     USE ticomm
     USE ticoef
     USE tisource
@@ -154,9 +163,12 @@ CONTAINS
     USE libmtx
     USE libmpi
     IMPLICIT NONE
+    INTEGER,INTENT(OUT):: IERR
     INTEGER:: itype,i,j,NEQ,NEQ1,NR
     INTEGER:: istart_,iend_
     REAL(rkind):: tolerance
+
+    IERR=0
 
     DO NR=MAX(1,NR_START-1),MIN(NRMAX,NR_END+1)
        CALL ti_coef(NR)    ! calculate DD,VV,CC
@@ -199,6 +211,12 @@ CONTAINS
     itype=MATTYPE
     tolerance=EPSMAT
     CALL mtx_solve(itype,tolerance,icount_mat)
+    IF(icount_mat.LT.0) THEN
+       WRITE(6,*) 'XX ti_solve: mtx_solve failed: icount_mat=',icount_mat
+       CALL mtx_cleanup
+       IERR=2
+       RETURN
+    END IF
     
     CALL mtx_gather_vector(sol_new)
 
@@ -247,17 +265,25 @@ CONTAINS
 
   SUBROUTINE ti_distribute_sol(sol)
     USE libmpi
+    USE commpi,ONLY: nsize
     USE ticomm,ONLY: rkind,istart,iend,imax
     IMPLICIT NONE
     REAL(rkind),INTENT(INOUT):: sol(imax)
     REAL(rkind):: vsend(istart:iend)
+    INTEGER:: ilena(nsize),iposa(nsize)
     INTEGER:: i
 
     DO i=istart,iend
        vsend(i)=sol(i)
     END DO
-    
-    CALL mtx_allgather_real8(vsend,iend-istart+1,sol)
+
+    ! rows per rank may differ (imax not a multiple of nsize): use ALLGATHERV
+    CALL mtx_allgather1_integer(iend-istart+1,ilena)
+    iposa(1)=0
+    DO i=2,nsize
+       iposa(i)=iposa(i-1)+ilena(i-1)
+    END DO
+    CALL mtx_allgatherv_real8(vsend,iend-istart+1,sol,imax,ilena,iposa)
     RETURN
   END SUBROUTINE ti_distribute_sol
     

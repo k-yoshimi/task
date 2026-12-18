@@ -108,13 +108,13 @@ CONTAINS
           EXBfactor  = 1.d0
        CASE(142)
           lflowshear = 0
-          vti        = SQRT(2.d0*rt_i(nr)*rkev / (pa_ave*amm))
+          vti        = SQRT(2.d0*rt_i(nr)*rkev / (ai_ave(nr)*amm))
           gamma0     = vti / (qp(nr)*RR)
           SHRfactor  = 1.d0
           EXBfactor  = 1.d0 / (1.d0+(wexbp(nr)/gamma0)**2)
        CASE(143)
           lflowshear = 0
-          vti        = SQRT(2.d0*rt_i(nr)*rkev/(pa_ave*amm))
+          vti        = SQRT(2.d0*rt_i(nr)*rkev/(ai_ave(nr)*amm))
           gamma0     = vti / (qp(nr)*RR)
           SHRfactor  = 1.d0 / MAX(1.d0,(mshear(nr)-0.5d0)**2)
           EXBfactor  = 1.d0 / (1.d0+(wexbp(nr)/gamma0)**2)
@@ -172,24 +172,24 @@ CONTAINS
 !!$       ! gyro-Bohm contribution to ion thermal diffusivity [m^2/s]
 !!$       chii_gb(nr) = thigb(1)   *factor
 
-       mbgb_chiem(nr) = themix(1)
-       mbgb_chiim(nr) = chi_i_mix(1)
-       mbgb_difhm(nr) = thdmix(1)
+       factor   = EXBfactor * SHRfactor  ! zone-dependent suppression factor
+
+       mbgb_chiem(nr) = themix(1)    *factor
+       mbgb_chiim(nr) = chi_i_mix(1) *factor
+       mbgb_difhm(nr) = thdmix(1)    *factor
 
     END DO
-
-    factor   = EXBfactor * SHRfactor
 
     DO nr = 1, nrmax
        DO nsa = 1, nsamax
           IF(idnsa(nsa) == -1)THEN ! electron
-             dtr_tb(1+3*nsa-2,1+3*nsa-2,nr) = cdtrn *mbgb_difhm(nr)*factor
+             dtr_tb(1+3*nsa-2,1+3*nsa-2,nr) = cdtrn *mbgb_difhm(nr)
 !             dtr_tb(1+3*nsa-1,1+3*nsa-1,nr) = cdtru *mbgb_chiem(nr)*factor
-             dtr_tb(1+3*nsa  ,1+3*nsa  ,nr) = cdtrt *mbgb_chiem(nr)*factor
+             dtr_tb(1+3*nsa  ,1+3*nsa  ,nr) = cdtrt *mbgb_chiem(nr)
           ELSE IF(idnsa(nsa) /= 0)THEN ! ion
-             dtr_tb(1+3*nsa-2,1+3*nsa-2,nr) = cdtrn *mbgb_difhm(nr)*factor
+             dtr_tb(1+3*nsa-2,1+3*nsa-2,nr) = cdtrn *mbgb_difhm(nr)
 !             dtr_tb(1+3*nsa-1,1+3*nsa-1,nr) = cdtru *mbgb_chiim(nr)*factor
-             dtr_tb(1+3*nsa  ,1+3*nsa  ,nr) = cdtrt *mbgb_chiim(nr)*factor
+             dtr_tb(1+3*nsa  ,1+3*nsa  ,nr) = cdtrt *mbgb_chiim(nr)
           END IF
        END DO
     END DO

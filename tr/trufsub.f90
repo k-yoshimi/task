@@ -580,6 +580,7 @@
                ENDIF
             ENDDO
 
+            NTX_MIN=NTXMAX  ! nearest is the last sample if loop completes
             TL_MIN=TL(NTXMAX)
             DO NTX=1,NTXMAX
                TL_MIN_OLD=TL_MIN
@@ -598,6 +599,7 @@
                   ENDIF
                ENDDO
 
+               NTX_MIN=NTXMAX  ! nearest is the last sample if loop completes
                TL_MIN=TL(NTXMAX)
                DO NTX=1,NTXMAX
                   TL_MIN_OLD=TL_MIN
@@ -607,6 +609,7 @@
                      GOTO 200
                   ENDIF
                ENDDO
+               GOTO 200
             ENDIF
             WRITE(6,*) '## DESIGNATED TIME_INT IS NOT IN THE RANGE.'
             WRITE(6,*) 'TIME_INT=',SNGL(TIME_INT),'RANGE=',SNGL(TL(1)),'-',SNGL(TL(NTXMAX))

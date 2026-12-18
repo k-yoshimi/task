@@ -185,6 +185,8 @@ CONTAINS
           DO IT=1,ITMAXA(ND)
              FX(1         ,IT)=0.D0
              FX(IDMAXA(ND),IT)=0.D0
+             FXY(1         ,IT)=0.D0
+             FXY(IDMAXA(ND),IT)=0.D0
           END DO
           DO ID=1,IDMAXA(ND)
              FY(ID,1         )=0.D0

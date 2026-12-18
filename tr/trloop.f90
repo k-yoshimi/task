@@ -77,7 +77,8 @@ CONTAINS
 !               call equ_calc
             endif
             IF(modelg.eq.9) THEN
-               call eq_calc
+               call eq_calc(ierr)
+               if(ierr.ne.0) GOTO 9000
             endif
          ENDIF
       ENDIF

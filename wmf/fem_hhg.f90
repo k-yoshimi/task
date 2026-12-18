@@ -46,6 +46,8 @@ CONTAINS
     mr=8*nfcmax  ! line interval between radial points
     mc=mbmax     ! diagonal column at the top line
 
+    fml(1:mbmax,1:mbmax)=(0.D0,0.D0)
+
     DO nf2=1,nfcmax
        DO nf1=1,nfcmax
           DO j=1,4

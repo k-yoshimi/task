@@ -166,7 +166,7 @@ CONTAINS
       IERR=0
 
 
-      IF(NRMAX.LT.1) THEN
+      IF(NRMAX.LT.2) THEN
          WRITE(6,*) 'XXX INPUT ERROR : ILLEGAL NRMAX'
          WRITE(6,*) '                  NRMAX =',NRMAX
          IERR=1

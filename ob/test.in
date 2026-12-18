@@ -2,6 +2,7 @@
 f
 test.gs
 c
+modelg=3
 nobt_max=4
 penergy_ob_in=4*3000.0
 pcangle_ob_in=0.2,0.3,0.4,0.5

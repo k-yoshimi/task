@@ -80,6 +80,8 @@ CONTAINS
     IF(nit==lmaxtr+1) nitmax = lmaxtr + 1
 
     CALL tr_set_xv(xv,dpdrho,rn,ru,rt,rp,rp_tot)
+    ! the converged iterate has not been checked inside the loop
+    IF(ierr == 0) CALL tr_check_negative(ierr)
 !    nrd1(0:nrmax) = rt(1,0:nrmax)*rn(1,0:nrmax)
 
 
