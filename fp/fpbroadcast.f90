@@ -50,10 +50,10 @@ CONTAINS
       RAXIS=ddata( 8)
       ZAXIS=ddata( 9)
       PSIPA=ddata(10)
-      PSI0= ddata(10)
+      PSI0= ddata(11)
 
       CALL mtx_broadcast_real8(RG,NRGMAX)
-      CALL mtx_broadcast_real8(ZG,NRGMAX)
+      CALL mtx_broadcast_real8(ZG,NZGMAX)
       ALLOCATE(temp(nrgmax*nzgmax))
       DO nzg=1,nzgmax
          DO nrg=1,nrgmax
