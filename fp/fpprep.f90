@@ -1527,12 +1527,6 @@
       CALL mtx_reset_communicator
 
       CALL fp_set_nsa_nsb
-      DO NSA=1,NSAMAX
-         IF(NSB_NSA(NSA).EQ.0) THEN
-            ierr=1
-            RETURN
-         END IF
-      END DO
 
 !     ----- create meches -----
 !      WRITE(6,*) "START MESH"
