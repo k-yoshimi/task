@@ -36,6 +36,7 @@ on:
       - '**/*.F'
       - '**/*.F90'
       - '**/*.h'
+      - '**/*.c'
       - '**/*.inc'
       - '**/*.m'
       - '**/*.for'
@@ -52,6 +53,7 @@ on:
       - '**/*.F'
       - '**/*.F90'
       - '**/*.h'
+      - '**/*.c'
       - '**/*.inc'
       - '**/*.m'
       - '**/*.for'
@@ -84,7 +86,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [tr, fp, ti, wr, wrx, eq]
+        module: [tr, fp, ti, wr, wrx, eq, equ]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
