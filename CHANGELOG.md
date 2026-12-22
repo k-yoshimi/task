@@ -10,6 +10,29 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- **EQU library interface** (`equ/libequapi.so`, `python/equlib`, `python/mcp-servers/equ_mcp`): the free-boundary
+  equilibrium code `equ/` without the menu, graphics or standard input. `equ_read_parm` (an `&EQU` namelist file),
+  `equ_set_param[_str]` (a registry of the namelist), `equ_validate` (the checks before a run), `equ_run` (mode 1 the
+  program's `R`, mode 0 its first step), `equ_get_state`, `equ_get_psi_rz`, `equ_write_geqdsk` (EQU's own writer),
+  `equ_last_error`. Each run starts from the inputs as set. The library's G-EQDSK equals the program's on QUEST and
+  ITER#1 of `equ/example`, every number within 1e-10 (`test_program_parity.py`, against `equ_nogr`, the program
+  linked without graphics). In library mode the four `STOP`s on the solve path, a missing coil file and a contour
+  longer than `isrzdm` (a new bound in `eqtrc`) return an error; the program still stops. New bounds, where the
+  program now stops with status 2: `eqind` for a boundary that reaches the box, `eqlin`'s walks at the axis row's ends
+  (a coarse grid), `eqaxi`'s search at the box's edge, `flxfun` for a filament on a point of its flux, `eqtrc` for a
+  start whose first cell is off the grid. Some of these used to end in a runtime error, some went on with a wrong
+  value. `eqout` reads the unused flux-loop value only on the grid. The G-EQDSK writer returns `ierr` 11 or 12 for a
+  failed write, in the program too, where it used to end the process. The library opens
+  only regular files that are not the process's standard streams (`stat(2)`, `equ/equ_path.c`), creates a new
+  G-EQDSK file itself, checks that it ends with the writer's last record, and removes only a file it created. EQU's G-EQDSK gives
+  the pressure in MPa, and the FCT loop of both examples ends at `IEQMAX` without meeting `EEQMAX`: both documented,
+  both questions for the lead (the unit is in #637). EQ has room for 1343 boundary points (`NSUM`) and does not check
+  the file's count; EQU's contour arrays hold 1542 (`isrzdm`), and the file has the traced `nsu` points, whatever
+  `NSUMAX`. Design:
+  `docs/superpowers/specs/2026-11-22-equ-library-design.md`.
+- **EQU: free-form sources** (`equ/*.f90`, the `equ*` file and module names), as on #226. The program's G-EQDSK
+  is the same as before the conversion, byte for byte after the header line, on `equparm.quest`,
+  `equparm.quest1` and `equparm.ITER#1`.
 - **MCP server `fp_mcp`: a `set_param_str` tool** (#231) sets `KNAMEQ`,
   the equilibrium file that `MODELG=3` loads, so an EQ to FP handoff (an
   equilibrium written by `eq_mcp`'s `save` tool) can be driven through

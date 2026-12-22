@@ -31,6 +31,15 @@ MHD equilibrium solver. Reads EQDSK or analytic profiles, returns
 **Status:** full chapter
 :::
 
+:::{grid-item-card} **equ** — Free-boundary equilibrium
+:link: ../../equ/en/index.html
+
+Free-boundary MHD equilibrium (M. Azumi's EQU): the plasma boundary follows from
+the coil currents and the profiles; returns the equilibrium, psi(R, Z) and a
+G-EQDSK file.
+**Status:** library interface
+:::
+
 :::{grid-item-card} **ti** — Transport-Integrated
 :link: ../../ti/en/index.html
 
