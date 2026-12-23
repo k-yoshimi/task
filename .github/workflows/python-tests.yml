@@ -33,7 +33,8 @@ jobs:
     # child is spinning in C/Fortran and never returns to Python. This
     # cap ensures the runner aborts instead of hanging up to the
     # default 360 min. The job takes 5 to 9 min (the builds, the C ABI
-    # checks and about 90 s of pytest) with under a minute of apt install;
+    # checks and about 90 s of pytest) and about 3 min more with EQU's
+    # runs, with under a minute of apt install;
     # 20 min leaves room for slow apt downloads: on 2026-11-18 the install
     # step took up to 7.5 min, and three jobs ran into the old 10 min cap.
     timeout-minutes: 20
@@ -124,22 +125,25 @@ jobs:
           # mcp = Anthropic's official Python MCP SDK. Required by the
           # build_server / TestBuildServer classes in
           # python/mcp-servers/<mod>/tests/test_server.py — without it
-          # the 7 TestBuildServer classes (one per module) silently skipUnless'd
-          # (MCP_AVAILABLE = False). See server.py's optional-import
+          # the 7 TestBuildServer classes and equ_mcp's server tests silently
+          # skip (MCP_AVAILABLE = False). See server.py's optional-import
           # block; CI now exercises the FastMCP construction path that
           # production users hit.
           # Pinned below 2.0: mcp 2.0.0 removed `mcp.server.fastmcp`
           # entirely (replaced by MCPServer/Server with a different
           # decorator API), so every server.py falls back to
           # MCP_AVAILABLE=False and the stdio servers refuse to start.
-          # Porting the 7 servers to the 2.x API is its own change.
+          # Porting the 8 servers to the 2.x API is its own change.
           pip install 'mcp>=1.2,<2'
           # Tripwire. MCP_AVAILABLE is set by a bare `except Exception`,
           # so ANY future breakage of the FastMCP import path -- a bad
           # transitive resolution, a circular import, a real regression --
-          # would silently turn the 7 server test-suites green-by-skip.
+          # would silently turn the 8 server test-suites green-by-skip.
           # In THIS environment those tests must actually run, so assert it.
           PYTHONPATH=python:python/mcp-servers python -c "import eq_mcp.server as s; assert s.MCP_AVAILABLE, 'FastMCP import is broken -- the mcp pin regressed; the MCP suites would skip instead of run'"
+          # numpy: equlib's get_psi_rz returns an array, and equ_mcp depends
+          # on it. The other wrappers do not need it.
+          pip install numpy
 
       - name: Build PIC support libraries (bpsd, lib, mtxp, pl, eq, dp, ob)
         # Pre-build all shared support libraries so each module Makefile
@@ -192,7 +196,7 @@ jobs:
         # Actions bash) ensures that.
         run: |
           set -e
-          for mod in tr fp ti wr wrx eq tot; do
+          for mod in tr fp ti wr wrx eq equ tot; do
             echo "::group::Building $mod/lib${mod}api.so"
             # tot has no bpsd_pic target (it links against the other
             # modules' .so directly, not per-module bpsd PIC objs).
@@ -211,11 +215,23 @@ jobs:
         # not link on macOS and they need the non-PIC chain; the dlopen
         # path is what the Python wrappers use.
         run: |
-          for mod in tr fp ti wr wrx eq; do
+          for mod in tr fp ti wr wrx eq equ; do
             echo "::group::${mod}_api_check_so"
             make -C "$mod" "${mod}_api_check_so"
             echo "::endgroup::"
           done
+
+      - name: Build equ_nogr (the EQU program without graphics); EQU's C refusal cases
+        # python/equlib/tests/test_program_parity.py compares the G-EQDSK
+        # of libequapi.so with this program's on the same input: the
+        # program equ linked from the PIC objects above with no-op GSAF
+        # entries (equ/equ_static_stubs.f90). Without it those tests skip.
+        # equ_api_check_all adds test_negative (36 refusal cases, dlopen
+        # only) to the equ_api_check_so above.
+        run: |
+          set -e
+          make -C equ equ_nogr
+          make -C equ equ_api_check_all
 
       - name: Run orchestrator Layer 2 + Layer 4 C ABI checks (tot_api_check_all)
         # Phase L-6 composite target. Builds and runs every C ABI driver:
@@ -423,7 +439,10 @@ jobs:
         # additionally build wr/libwrapi.so (6th, NOT a mono prereq)
         # for symmetry with the pytest job above and with the matrix of
         # clean-tree-build.yml, so the three places that name the six
-        # modules stay identical. The wr build adds ~30s on a job that takes ~5-8 min;
+        # modules stay identical. The other two also name equ, which is
+        # not in the mono image (pl/noequlib.f defines a module of the
+        # name of equ/equunit.f90's, and tot links it), so it is not
+        # built here. The wr build adds ~30s on a job that takes ~5-8 min;
         # the symmetry value beats the time cost.
         #
         # We deliberately do NOT build tot/libtotapi.so here (the
