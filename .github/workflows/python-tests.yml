@@ -141,6 +141,9 @@ jobs:
           # would silently turn the 8 server test-suites green-by-skip.
           # In THIS environment those tests must actually run, so assert it.
           PYTHONPATH=python:python/mcp-servers python -c "import eq_mcp.server as s; assert s.MCP_AVAILABLE, 'FastMCP import is broken -- the mcp pin regressed; the MCP suites would skip instead of run'"
+          # numpy: equlib's get_psi_rz returns an array, and equ_mcp depends
+          # on it. The other wrappers do not need it.
+          pip install numpy
 
       - name: Build PIC support libraries (bpsd, lib, mtxp, pl, eq, dp, ob)
         # Pre-build all shared support libraries so each module Makefile

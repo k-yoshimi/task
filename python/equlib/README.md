@@ -23,6 +23,8 @@ make -C equ libequapi.so
 export PYTHONPATH=$PWD/python
 ```
 
+`get_psi_rz()` returns a NumPy array and needs NumPy; nothing else here does.
+
 ## Quick start
 
 ```python
